@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSS Layout Design</title>
+<style>
+  /* Reset and base */
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; 
+    padding: 0;
+    height: 100vh;
+    background: #dcdcdc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .container {
+    width: 700px;
+    height: 350px;
+    background: #9cc600; /* lime green top and bottom bars color */
+    display: flex;
+    flex-direction: column;
+    border: 4px solid rgb(16, 97, 1);
+  }
+  .top-bar, .bottom-bar {
+    height: 50px;
+    background: #9cc600;
+    border-bottom: 2px solid black;
+  }
+  .bottom-bar {
+    border-top: 2px solid black;
+    border-bottom: none;
+  }
+  .middle-section {
+    flex: 1;
+    display: flex;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+    background: #00416A; /* dark blue area after green top bar */
+  }
+  /* Left sidebar */
+  .left-sidebar {
+    width: 25%;
+    background: #000066; /* navy blue */
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .left-box {
+    background: #4a7bb0; /* steel blue */
+    flex-shrink: 0;
+    height: 70px;
+    border-radius: 15px;
+    border: 1px solid #222;
+  }
+  /* Middle main content */
+  .main-content {
+    width: 50%;
+    background: #4a7bb0; /* steel blue */
+   /* margin: 10px 15px;*/
+    border-radius: 3px;
+  }
+  /* Right sidebar */
+  .right-sidebar {
+    width: 25%;
+    background: #003252; /* dark navy */
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .right-box {
+    background: #4a7bb0; /* steel blue */
+    height: 90px;
+    border-radius: 3px;
+    border: 1px solid #222;
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Layout example">
+    <div class="top-bar"></div>
+    <div class="middle-section">
+      <div class="left-sidebar" aria-label="Left sidebar with two boxes">
+        <div class="left-box" aria-label="Top left box"></div>
+        <div class="left-box" aria-label="Bottom left box"></div>
+      </div>
+      <div class="main-content" aria-label="Main content area"></div>
+      <div class="right-sidebar" aria-label="Right sidebar with two boxes">
+        <div class="right-box" aria-label="Top right box"></div>
+        <div class="right-box" aria-label="Bottom right box"></div>
+      </div>
+    </div>
+    <div class="bottom-bar"></div>
+  </div>
+</body>
+</html>
+

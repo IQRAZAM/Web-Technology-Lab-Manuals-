@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML5 Form with Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background: #f0f0f0;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .container {
+      width: 900px;
+      background: #ddd;
+      box-shadow: 0 0 8px #999;
+      display: flex;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .left, .right {
+      padding: 20px 30px;
+      box-sizing: border-box;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .left {
+      background: #bbb;
+      color: #222;
+      max-width: 400px;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    input[type="text"], 
+    input[type="number"], 
+    input[type="date"], 
+    input[type="email"], 
+    input[type="url"], 
+    input[type="tel"], 
+    input[type="password"], 
+    input[type="month"], 
+    input[type="week"],
+    input[type="time"],
+    input[type="datetime-local"],
+    select {
+      padding: 6px 8px;
+      border: 1px solid #555;
+      border-radius: 3px;
+      font-size: 14px;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 24px;
+      vertical-align: middle;
+    }
+    input[type="color"] {
+      padding: 0;
+      border: none;
+      background: none;
+      width: 40px;
+      height: 28px;
+      cursor: pointer;
+    }
+    progress {
+      width: 100%;
+      height: 20px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #e0e0e0;
+    }
+    meter {
+      width: 100%;
+      height: 20px;
+      border: none;
+      border-radius: 4px;
+      appearance: none;
+      background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+    }
+    button {
+      padding: 10px 15px;
+      background: #4a90e2;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #357ABD;
+    }
+    .right {
+      background: #7a7a7a;
+      color: #e0e0e0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .right label {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form class="left" id="form" novalidate>
+      <label for="temperature">Temperature :</label>
+      <input type="range" id="temperature" name="temperature" min="-50" max="50" step="1" value="0" required aria-describedby="tempDesc" />
+      <small id="tempDesc">Select a temperature from -50 to 50</small>
+
+      <label for="date">Date :</label>
+      <input type="date" id="date" name="date" required />
+
+      <label for="quantity">Quantity :</label>
+      <input type="number" id="quantity" name="quantity" min="1" max="100" value="15" required />
+
+      <label for="name">Name :</label>
+      <input type="text" id="name" name="name" placeholder="Enter your first name" pattern="[A-Za-z\s]+" title="Please enter alphabets only" required />
+
+      <label for="site">Select Site :</label>
+      <input type="url" id="site" name="site" placeholder="https://example.com" pattern="https?://.+" title="Include http:// or https:// in your URL" required />
+
+      <label for="files">Files :</label>
+      <input type="file" id="files" name="files" multiple required aria-describedby="fileDesc" />
+      <small id="fileDesc">You can choose one or more files</small>
+
+      <label for="progressbar">Progress Bar :</label>
+      <progress id="progressbar" value="70" max="100" aria-label="Progress bar showing 70 percent complete">70%</progress>
+
+      <label for="meter">Meter :</label>
+      <meter id="meter" min="0" max="1" low="0.25" high="0.75" optimum="0.5" value="0.3" aria-label="Meter indicating level at 0.3"></meter>
+
+      <label for="color">Color :</label>
+      <input type="color" id="color" name="color" value="#000000" required />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="right" aria-live="polite" aria-label="Explanation of HTML5 form elements">
+      <h2>HTML 5 Form Elements</h2>
+      <p><strong>Email:</strong> example@domain.com</p>
+      <p><strong>URL:</strong> https://www.example.com</p>
+      <p><strong>Telephone:</strong> (123) 456-7890</p>
+      <p><strong>Password:</strong> ********</p>
+      <p><strong>Number:</strong> 0-100</p>
+      <p><strong>Range:</strong> slider value</p>
+      <p><strong>Date:</strong> YYYY-MM-DD</p>
+      <p><strong>Month:</strong> YYYY-MM</p>
+      <p><strong>Week:</strong> YYYY-Wxx</p>
+      <p><strong>Time:</strong> HH:MM</p>
+      <p><strong>Datetime:</strong> Deprecated - use datetime-local</p>
+      <p><strong>Datetime-local:</strong> YYYY-MM-DDTHH:MM</p>
+      <p><strong>Search:</strong> search input field</p>
+      <p><strong>Color:</strong> color picker</p>
+    </div>
+  </div>
+
+  <script>
+    // Optionally, minimal client side feedback on invalid fields
+    const form = document.getElementById('form');
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        // Highlight the first invalid field
+        const firstInvalid = form.querySelector(':invalid');
+        if(firstInvalid){
+          firstInvalid.focus();
+          alert('Please fill out the form correctly before submitting.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+

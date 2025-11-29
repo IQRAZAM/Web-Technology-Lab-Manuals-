@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery | SIT University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: grid;
+            grid-template-columns: 1fr 8fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        /* Header Section */
+        header {
+            grid-column: 1 / span 3;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            grid-column: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            position: relative;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        /* Dropdown Menu */
+        .sub-menu {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background-color: #34495e;
+            min-width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .sub-menu li {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        nav ul li:hover .sub-menu {
+            display: block;
+        }
+
+        /* Main Content */
+        main {
+            grid-column: 2;
+            padding: 2rem 0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-link {
+            display: block;
+            text-align: center;
+        }
+
+        .gallery-thumbnail {
+            width: 16px;
+            height: 16px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            transition: transform 0.3s;
+        }
+
+        .gallery-link:hover .gallery-thumbnail {
+            transform: scale(1.5);
+        }
+
+        /* Footer */
+        footer {
+            grid-column: 1 / span 3;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: right;
+        }
+
+        .footer-content {
+            grid-column: 2;
+        }
+
+        .content-column {
+            grid-column: 2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            
+            header, main, footer {
+                grid-column: 1;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>SIT University Gallery</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li>
+                        <a href="#">Departments</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">Computer Science</a></li>
+                            <li><a href="#">Engineering</a></li>
+                            <li><a href="#">Business</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Admissions</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">Requirements</a></li>
+                            <li><a href="#">Application</a></li>
+                            <li><a href="#">Deadlines</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-column">
+        <h2>University Image Gallery</h2>
+        <div class="gallery">
+            <!-- Row 1 -->
+            <div class="gallery-item">
+                <a href="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/235e3656-da67-40a0-b494-f751641c32f5.png" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63cb6e6b-bfac-48b8-b20b-617d172cfd4b.png" alt="Modern university campus with green lawns and futuristic buildings" class="gallery-thumbnail">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/52de5688-8f7a-412c-ab94-6f6014b09395.png" alt="Students studying in a well-lit university library with wooden tables" class="gallery-thumbnail">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3d00b15f-5332-46c8-a2dc-a2d34fb4a2e0.png" alt="Science laboratory with students working on experiments and equipment" class="gallery-thumbnail">
+                </a>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/49ae1d7d-cc5c-4629-9fc9-97fa23afbc58.png" alt="University sports field with athletes playing football under bright lights" class="gallery-thumbnail">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e32c4fd6-51ce-4876-9c57-cae914ca4fae.png" alt="Lecture hall with tiered seating and professor teaching using digital whiteboard" class="gallery-thumbnail">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7ee581b4-31bf-4cd2-b64b-f5ab9025f291.png" alt="Student lounge area with modern furniture and students collaborating" class="gallery-thumbnail">
+                </a>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3a876795-8a68-4675-a94d-dfcb3b3b8e4d.png" alt="University auditorium with red seats and stage for performances" class="gallery-thumbnail">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cadd9bdc-0b1f-4c44-a066-a211c58afca8.png" alt="Campus cafeteria with students eating and socializing" class="gallery-thumbnail">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="https://placehold.co/1024x768" class="gallery-link">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/59fc76df-ff2f-4480-a825-7cb798093bfd.png" alt="University research center with advanced technology equipment" class="gallery-thumbnail">
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            Copyright © SIT University, Islamabad
+        </div>
+    </footer>
+</body>
+</html>
+

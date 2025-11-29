@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Form</title>
+    <style>
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th {
+            background-color: #d1e0e0;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        input[type="text"] {
+            width: 100%;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="name"></td>
+            </tr>
+            <tr>
+                <td>Sex</td>
+                <td>
+                    <input type="radio" name="sex" value="male"> Male<br>
+                    <input type="radio" name="sex" value="female"> Female
+                </td>
+            </tr>
+            <tr>
+                <td>Eye color</td>
+                <td>
+                    <select name="eye_color">
+                        <option value="green">green</option>
+                        <option value="blue">blue</option>
+                        <option value="brown">brown</option>
+                        <option value="hazel">hazel</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Check all that apply</td>
+                <td>
+                    <input type="checkbox" name="height"> Over 6 feet tall<br>
+                    <input type="checkbox" name="weight"> Over 200 pounds
+                </td>
+            </tr>
+            <div id="container">
+            <tr colspan="2">
+                <td colspan="2">Describe your athletic ability:</td>
+            </tr>
+            <tr >
+                <td colspan="2"><textarea name="athletic_ability"></textarea></td>
+            </tr>
+            <tr>
+            <td colspan="2"><div style="text-align: center; margin: 20px;">
+            <button type="submit">Enter my information</button></td>
+        </div>
+        </tr>
+    </div>
+        </table>
+    </form>
+
+</body>
+</html>

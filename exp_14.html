@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Basics Practice</title>
+    <script type="text/javascript">
+        // Declare variables and data types
+        var greetings = ["Hello", "Hi", "Welcome"];
+        var user = { firstName: "", lastName: "" };
+
+        // Function to greet user
+        function greetUser () {
+            var nameInput = document.getElementById("nameInput").value;
+            user.firstName = nameInput;
+            var randomIndex = Math.floor(Math.random() * greetings.length);
+            var greetingMessage = greetings[randomIndex] + ", " + user.firstName + "!";
+            document.getElementById("output").innerHTML = greetingMessage;
+        }
+
+        // Function to multiply two numbers
+        function multiplyNumbers(a, b) {
+            return a * b;
+        }
+
+        // Function to handle form submission
+        function handleMultiply(event) {
+            event.preventDefault(); // Prevent form submission
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            if (isNaN(num1) || isNaN(num2)) {
+                document.getElementById("output").innerHTML = "Please enter valid numbers.";
+                return;
+            }
+            var product = multiplyNumbers(num1, num2);
+            document.getElementById("output").innerHTML = "Product: " + product;
+        }
+
+        // Attach event handlers after page loads
+        window.onload = function() {
+            document.getElementById("greetBtn").onclick = greetUser ;
+            document.getElementById("multiplyForm").onsubmit = handleMultiply;
+        };
+    </script>
+</head>
+<body>
+    <h1>JavaScript Basics Practice</h1>
+    <p id="output"></p>
+
+    <label for="nameInput">Enter your name:</label>
+    <input type="text" id="nameInput" />
+
+    <button id="greetBtn">Greet Me</button>
+
+    <hr />
+
+    <form id="multiplyForm">
+        <label for="num1">Number 1:</label>
+        <input type="text" id="num1" />
+        <label for="num2">Number 2:</label>
+        <input type="text" id="num2" />
+        <input type="submit" value="Multiply" />
+    </form>
+</body>
+</html>
